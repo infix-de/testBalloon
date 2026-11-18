@@ -10,16 +10,16 @@ import org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar
 import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitComponentRegistrar
 import org.jetbrains.kotlin.config.AnalysisFlags
 import org.jetbrains.kotlin.config.CompilerConfiguration
+import org.jetbrains.kotlin.config.KotlinCompilerVersion
 import org.jetbrains.kotlin.config.languageVersionSettings
-import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrar
 
+@Suppress("unused")
 @OptIn(TestBalloonInternalApi::class)
 class TestBalloonComponentRegistrar : DevKitComponentRegistrar {
+    @Suppress("LongLine")
     override fun CompilerPluginRegistrar.ExtensionStorage.registerExtensions(configuration: CompilerConfiguration) {
         val compilerVersion: KotlinVersion =
-            FirExtensionRegistrar::class.java.classLoader?.getResourceAsStream("META-INF/compiler.version")
-                ?.bufferedReader()?.use { it.readText() }?.takeUnless { it.isBlank() }?.asKotlinVersion()
-                ?: "0.0.0".asKotlinVersion()
+            (runCatching { KotlinCompilerVersion.getVersion() }.getOrNull() ?: "0.0.0").asKotlinVersion()
 
         // AnalysisFlags.ideMode is reportedly not working with earlier IntelliJ versions.
         // See https://github.com/ZacSweers/metro/blob/d83f74a59a9728921d627c952e2aa476665590fc/compiler/src/main/kotlin/dev/zacsweers/metro/compiler/IdeModeChecks.kt#L31-L32.

@@ -20,6 +20,13 @@ import kotlin.io.path.exists
 import kotlin.io.path.moveTo
 import kotlin.io.path.writeText
 
+buildscript {
+    dependencies {
+        classpath(libs.io.ktor.server.netty)
+        classpath(libs.io.ktor.client.cio)
+    }
+}
+
 plugins {
     id("buildLogic.base.dokka")
     kotlin("jvm") apply false
@@ -34,13 +41,6 @@ dependencies {
 
     //noinspection UseTomlInstead
     dokkaHtmlPlugin("org.jetbrains.dokka:versioning-plugin")
-}
-
-buildscript {
-    dependencies {
-        classpath(libs.io.ktor.server.netty)
-        classpath(libs.io.ktor.client.cio)
-    }
 }
 
 val devVersion = "dev" // must be synchronized with the 'site_dir' setting in mkdocs.yml

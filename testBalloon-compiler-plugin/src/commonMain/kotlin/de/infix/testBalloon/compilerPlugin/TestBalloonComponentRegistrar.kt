@@ -1,6 +1,5 @@
 package de.infix.testBalloon.compilerPlugin
 
-import de.infix.testBalloon.compilerPlugin.layer.base.Options
 import de.infix.testBalloon.framework.shared.internal.DebugLevel
 import de.infix.testBalloon.framework.shared.internal.KotlinVersion
 import de.infix.testBalloon.framework.shared.internal.TestBalloonInternalApi

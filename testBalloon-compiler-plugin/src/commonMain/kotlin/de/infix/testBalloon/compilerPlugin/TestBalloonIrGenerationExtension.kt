@@ -2,7 +2,6 @@
 
 package de.infix.testBalloon.compilerPlugin
 
-import de.infix.testBalloon.compilerPlugin.layer.base.Options
 import de.infix.testBalloon.framework.shared.AbstractTestSession
 import de.infix.testBalloon.framework.shared.AbstractTestSuite
 import de.infix.testBalloon.framework.shared.TestRegistering

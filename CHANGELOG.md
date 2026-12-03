@@ -1,4 +1,4 @@
-## Unreleased
+## 1.2.1 (December 3, 2026)
 
 ### Fixes
 

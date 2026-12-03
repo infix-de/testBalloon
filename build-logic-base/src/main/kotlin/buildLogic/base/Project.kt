@@ -23,6 +23,8 @@ fun Project.junitPlatformJdkVersion() =
     baseJdkVersion().coerceAtLeast(versionFromCatalog("org-junit-platform-jdk").toInt())
 fun Project.kotestJdkVersion() = baseJdkVersion().coerceAtLeast(versionFromCatalog("io-kotest-jdk").toInt())
 fun Project.kotlinBaseVersion() = versionFromCatalog("org.jetbrains.kotlin.base")
+fun Project.kotlinCompilerPluginMinimumVersion() =
+    versionFromCatalog("org.jetbrains.kotlin.minimum.for.compiler.plugin")
 fun Project.kotlinLatestReleaseVersion() = versionFromCatalog("org.jetbrains.kotlin.latest.release")
 fun Project.robolectricJdkVersion() = baseJdkVersion().coerceAtLeast(versionFromCatalog("org-robolectric-jdk").toInt())
 

@@ -2,8 +2,7 @@
 
 import buildLogic.base.compilerPluginId
 import buildLogic.base.frameworkCoreArtifactId
-import buildLogic.base.kotlinBaseVersion
-import buildLogic.base.kotlinLatestReleaseVersion
+import buildLogic.base.kotlinCompilerPluginMinimumVersion
 import buildLogic.base.rootGroup
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
@@ -19,14 +18,14 @@ group = rootGroup
 description = "TestBalloon compiler plugin"
 
 tapmoc {
-    kotlin(kotlinLatestReleaseVersion())
+    kotlin(kotlinCompilerPluginMinimumVersion())
 }
 
 pluginDevKit {
     componentRegistrar = "de.infix.testBalloon.compilerPlugin.TestBalloonComponentRegistrar"
     commandLineProcessor = "de.infix.testBalloon.compilerPlugin.TestBalloonCommandLineProcessor"
 
-    cliVersions(min = kotlinBaseVersion())
+    cliVersions(min = kotlinCompilerPluginMinimumVersion())
 
     versionHierarchy {
         split("2.3.0")
@@ -48,6 +47,10 @@ buildConfig {
 }
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xcontext-parameters")
+    }
+
     sourceSets {
         commonMain {
             dependencies {

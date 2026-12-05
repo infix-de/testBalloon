@@ -1,10 +1,14 @@
-## 1.2.1 (December 3, 2026)
+## 1.2.1 (December 5, 2026)
+
+### Compatibility
+
+* This release has been tested with Kotlin versions 2.2.21 … 2.5.0. Its ABI is binary-compatible with TestBalloon 1.2.1.
 
 ### Fixes
 
-* Test selection: Honor exclude patterns without include patterns. (#105)
+* The test selection (filtering) will now honor exclude patterns without include patterns. (#105)
 * IDE errors "_Cannot determine maturity for classifier 'ij263-18' in 2.5.0-ij263-18_" no longer appear when force-loading compiler plugins into IntelliJ IDEA.
-* `TestSession`: Removed the internal parameter `reportingMode` from the public API. (Since there was no meaningful opt-in free use, this fix doesn't count as a breaking change.)
+* `TestSession`: The internal parameter `reportingMode` was removed from the public API. (Since there was no meaningful opt-in free use, this fix doesn't count as a breaking change.)
 
 ## 1.2.0 (October 25, 2026)
 

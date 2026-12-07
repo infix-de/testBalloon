@@ -1,6 +1,5 @@
 package de.infix.testBalloon.compilerPlugin
 
-import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.ir.declarations.IrMutableAnnotationContainer
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
@@ -14,6 +13,3 @@ actual fun IrMutableAnnotationContainer.addAnnotation(
 ) {
     annotations += transformer.irConstructorCall(irTargetSymbol.owner, irAnnotationClassSymbol, *annotationArguments)
 }
-
-actual val defaultPropertyAccessor: IrDeclarationOrigin
-    get() = IrDeclarationOrigin.DEFAULT_PROPERTY_ACCESSOR

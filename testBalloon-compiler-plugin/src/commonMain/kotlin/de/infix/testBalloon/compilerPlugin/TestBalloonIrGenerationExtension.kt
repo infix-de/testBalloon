@@ -74,10 +74,10 @@ import org.jetbrains.kotlin.ir.symbols.IrPropertySymbol
 import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.symbols.IrSymbol
 import org.jetbrains.kotlin.ir.types.IrType
-import org.jetbrains.kotlin.ir.types.IrTypeSystemContext
 import org.jetbrains.kotlin.ir.types.IrTypeSystemContextImpl
 import org.jetbrains.kotlin.ir.types.typeWith
 import org.jetbrains.kotlin.ir.util.addChild
+import org.jetbrains.kotlin.ir.util.addFakeOverrides
 import org.jetbrains.kotlin.ir.util.constructors
 import org.jetbrains.kotlin.ir.util.copyTypeAndValueArgumentsFrom
 import org.jetbrains.kotlin.ir.util.createThisReceiverParameter
@@ -593,7 +593,7 @@ class ModuleTransformer(val configuration: Configuration) :
                 }
             }
 
-            addFakeOverridesCompatibly(IrTypeSystemContextImpl(irBuiltIns))
+            addFakeOverrides(IrTypeSystemContextImpl(irBuiltIns))
 
             addAnnotation(
                 irClass.symbol,
@@ -641,7 +641,7 @@ class ModuleTransformer(val configuration: Configuration) :
         backingField = field
 
         addGetter {
-            origin = defaultPropertyAccessor
+            origin = IrDeclarationOrigin.DEFAULT_PROPERTY_ACCESSOR
             returnType = field.type
         }.apply {
             body = factory.createBlockBody(
@@ -727,17 +727,12 @@ class ModuleTransformer(val configuration: Configuration) :
             ?.statements?.lastOrNull() as? IrCall
 }
 
-context(_: ModuleTransformer)
-expect fun IrClass.addFakeOverridesCompatibly(typeSystem: IrTypeSystemContext)
-
 context(transformer: ModuleTransformer)
 expect fun IrMutableAnnotationContainer.addAnnotation(
     irTargetSymbol: IrSymbol,
     irAnnotationClassSymbol: IrClassSymbol,
     vararg annotationArguments: IrExpression
 )
-
-expect val defaultPropertyAccessor: IrDeclarationOrigin
 
 /**
  * Registers a reference from [entryPointFile] to [referencedDeclaration], residing in another file.

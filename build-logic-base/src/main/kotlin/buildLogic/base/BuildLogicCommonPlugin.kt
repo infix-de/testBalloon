@@ -6,8 +6,8 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
 import org.jmailen.gradle.kotlinter.KotlinterExtension
-import org.jmailen.gradle.kotlinter.tasks.FormatTask
-import org.jmailen.gradle.kotlinter.tasks.LintTask
+import org.jmailen.gradle.kotlinter.tasks.ConfigurableKtLintTask
+import kotlin.jvm.java
 
 @Suppress("unused")
 class BuildLogicCommonPlugin : Plugin<Project> {
@@ -35,12 +35,11 @@ class BuildLogicCommonPlugin : Plugin<Project> {
             reporters = arrayOf("checkstyle", "plain")
         }
 
-        tasks.withType(LintTask::class.java).configureEach {
-            source = source.minus(fileTree("build")).asFileTree
-        }
-
-        tasks.withType(FormatTask::class.java).configureEach {
-            source = source.minus(fileTree("build")).asFileTree
+        tasks.withType(ConfigurableKtLintTask::class.java).configureEach {
+            val buildDirectory = this.project.layout.buildDirectory
+            exclude { element ->
+                element.file.startsWith(buildDirectory.get().asFile)
+            }
         }
     }
 }

@@ -24,6 +24,3 @@ actual fun IrMutableAnnotationContainer.addAnnotation(
             }
         }
 }
-
-actual val defaultPropertyAccessor: IrDeclarationOrigin
-    get() = IrDeclarationOrigin.DEFAULT_PROPERTY_ACCESSOR

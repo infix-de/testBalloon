@@ -15,12 +15,14 @@ import de.infix.testBalloon.testBalloon_compiler_plugin.BuildConfig.PROJECT_ROOT
 import de.infix.testBalloon.testBalloon_compiler_plugin.BuildConfig.PROJECT_VERSION
 import org.jetbrains.kotlin.DeprecatedForRemovalCompilerApi
 import org.jetbrains.kotlin.backend.common.IrElementTransformerVoidWithContext
+import org.jetbrains.kotlin.backend.common.extensions.DeclarationFinder
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.backend.jvm.ir.fileParent
 import org.jetbrains.kotlin.cli.common.messages.CompilerMessageLocation
 import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
+import org.jetbrains.kotlin.compiler.plugin.devkit.finderForBuiltins
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
@@ -745,12 +747,6 @@ expect val defaultPropertyAccessor: IrDeclarationOrigin
 context(transformer: ModuleTransformer)
 expect fun registerReference(entryPointFile: IrFile, referencedDeclaration: IrDeclarationWithName)
 
-expect fun IrPluginContext.findClass(classId: ClassId): IrClassSymbol?
-
-expect fun IrPluginContext.findFunctions(callableId: CallableId): Collection<IrSimpleFunctionSymbol>
-
-expect fun IrPluginContext.findProperties(callableId: CallableId): Collection<IrPropertySymbol>
-
 /**
  * A module-wide symbol-resolving capability.
  *
@@ -759,10 +755,12 @@ expect fun IrPluginContext.findProperties(callableId: CallableId): Collection<Ir
  */
 private interface ModuleWideSymbolResolving : Reporting {
     val pluginContext: IrPluginContext
+    private val finderForBuiltins: DeclarationFinder get() = pluginContext.finderForBuiltins
 
     fun irClassSymbol(kClass: KClass<*>): IrClassSymbol = irClassSymbol(kClass.qualifiedName!!)
 
-    fun irClassSymbolOrNull(fqName: String): IrClassSymbol? = pluginContext.findClass(ClassId.topLevel(FqName(fqName)))
+    fun irClassSymbolOrNull(fqName: String): IrClassSymbol? =
+        finderForBuiltins.findClass(ClassId.topLevel(FqName(fqName)))
 
     fun irClassSymbol(fqName: String): IrClassSymbol = irClassSymbolOrNull(fqName)
         ?: throw MissingFrameworkSymbol("class '$fqName'")
@@ -771,7 +769,7 @@ private interface ModuleWideSymbolResolving : Reporting {
         irFunctionSymbol(CallableId(FqName(packageName), Name.identifier(functionName)))
 
     fun irFunctionSymbol(callableId: CallableId): IrSimpleFunctionSymbol =
-        pluginContext.findFunctions(callableId).singleOrElse {
+        finderForBuiltins.findFunctions(callableId).singleOrElse {
             if (it.isEmpty()) {
                 throw MissingFrameworkSymbol("function '${callableId.asFqNameForDebugInfo()}'")
             } else {
@@ -784,7 +782,7 @@ private interface ModuleWideSymbolResolving : Reporting {
         }
 
     fun irPropertySymbol(callableId: CallableId): IrPropertySymbol =
-        pluginContext.findProperties(callableId).singleOrElse {
+        finderForBuiltins.findProperties(callableId).singleOrElse {
             if (it.isEmpty()) {
                 throw MissingFrameworkSymbol("property '${callableId.asFqNameForDebugInfo()}'")
             } else {

@@ -5,6 +5,7 @@ import buildLogic.base.gradlePluginArtifactId
 import buildLogic.base.kotlinBaseVersion
 import buildLogic.base.kotlinLatestReleaseVersion
 import buildLogic.base.rootGroup
+import org.jetbrains.kotlin.compiler.plugin.devkit.BetaAndRc
 
 plugins {
     id("buildLogic.base.common")
@@ -23,7 +24,8 @@ tapmoc {
 pluginDevKit {
     compilerPlugin("testBalloon-compiler-plugin")
 
-    cliVersions(min = kotlinBaseVersion())
+    cliVersions(min = kotlinBaseVersion(), betaAndRc = BetaAndRc.LATEST)
+    useLatestBootstrap()
 }
 
 buildConfig {

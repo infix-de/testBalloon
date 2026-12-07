@@ -4,6 +4,7 @@ import buildLogic.base.compilerPluginId
 import buildLogic.base.frameworkCoreArtifactId
 import buildLogic.base.kotlinCompilerPluginMinimumVersion
 import buildLogic.base.rootGroup
+import org.jetbrains.kotlin.compiler.plugin.devkit.BetaAndRc
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 
 plugins {
@@ -25,7 +26,8 @@ pluginDevKit {
     componentRegistrar = "de.infix.testBalloon.compilerPlugin.TestBalloonComponentRegistrar"
     commandLineProcessor = "de.infix.testBalloon.compilerPlugin.TestBalloonCommandLineProcessor"
 
-    cliVersions(min = kotlinCompilerPluginMinimumVersion())
+    cliVersions(min = kotlinCompilerPluginMinimumVersion(), betaAndRc = BetaAndRc.LATEST)
+    useLatestBootstrap()
 
     versionHierarchy {
         split("2.3.0")

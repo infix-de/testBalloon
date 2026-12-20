@@ -88,7 +88,7 @@ class TeamCityTestExecutionReportTests {
         @Suppress("LongLine")
         """
             ##teamcity[flowStarted flowId='c.e.topSuite']
-            ##teamcity[testSuiteStarted name='topSuite' timestamp='...' flowId='c.e.topSuite']
+            ##teamcity[testSuiteStarted name='c.e.topSuite' timestamp='...' flowId='c.e.topSuite']
             ##teamcity[flowStarted flowId='c.e.topSuite${iESep}test1' parent='c.e.topSuite']
             ##teamcity[testStarted name='test1' timestamp='...' flowId='c.e.topSuite${iESep}test1']
             ##teamcity[testFinished name='test1' timestamp='...' flowId='c.e.topSuite${iESep}test1']
@@ -118,7 +118,7 @@ class TeamCityTestExecutionReportTests {
             ##teamcity[flowFinished flowId='c.e.topSuite${iESep}subSuite2${iESep}test1']
             ##teamcity[testSuiteFinished name='subSuite2' timestamp='...' flowId='c.e.topSuite${iESep}subSuite2']
             ##teamcity[flowFinished flowId='c.e.topSuite${iESep}subSuite2']
-            ##teamcity[testSuiteFinished name='topSuite' timestamp='...' flowId='c.e.topSuite']
+            ##teamcity[testSuiteFinished name='c.e.topSuite' timestamp='...' flowId='c.e.topSuite']
             ##teamcity[flowFinished flowId='c.e.topSuite']
         """.trimIndent()
 

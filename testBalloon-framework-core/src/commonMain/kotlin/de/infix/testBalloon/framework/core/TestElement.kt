@@ -220,7 +220,8 @@ public sealed class TestElement(
             }
 
             ReportingMode.GradleIntellijIdeaLegacy,
-            ReportingMode.GradleFilesWithoutNesting -> {
+            ReportingMode.GradleFilesWithoutNesting,
+            ReportingMode.GradleFilesWithNesting -> {
                 if (isTopLevelSuite) {
                     testElementPath.reportingNameFullyQualified
                 } else {
@@ -228,7 +229,6 @@ public sealed class TestElement(
                 }
             }
 
-            ReportingMode.GradleFilesWithNesting,
             ReportingMode.Amper ->
                 testElementPath.elementReportingName
 

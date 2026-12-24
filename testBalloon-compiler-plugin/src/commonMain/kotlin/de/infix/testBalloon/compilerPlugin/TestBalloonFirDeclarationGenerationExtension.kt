@@ -11,6 +11,7 @@ import org.jetbrains.kotlin.fir.extensions.ExperimentalTopLevelDeclarationsGener
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationGenerationExtension
 import org.jetbrains.kotlin.fir.extensions.MemberGenerationContext
 import org.jetbrains.kotlin.fir.moduleData
+import org.jetbrains.kotlin.fir.plugin.SimpleFunctionBuildingContext
 import org.jetbrains.kotlin.fir.plugin.createTopLevelClass
 import org.jetbrains.kotlin.fir.plugin.createTopLevelFunction
 import org.jetbrains.kotlin.fir.plugin.createTopLevelProperty
@@ -84,9 +85,7 @@ class TestBalloonFirDeclarationGenerationExtension(session: FirSession) : FirDec
             returnType = session.builtinTypes.unitType.coneType
         ) {
             visibility = Visibilities.Public
-            status {
-                isSuspend = true
-            }
+            setSuspendStatus()
         }
 
         listOf(mainFunction.symbol)
@@ -114,3 +113,5 @@ class TestBalloonFirDeclarationGenerationExtension(session: FirSession) : FirDec
         return listOf(entryPointProperty.symbol)
     }
 }
+
+expect fun SimpleFunctionBuildingContext.setSuspendStatus()

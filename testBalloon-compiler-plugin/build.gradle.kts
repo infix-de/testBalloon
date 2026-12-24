@@ -34,6 +34,7 @@ pluginDevKit {
         split("2.3.20")
         split("2.4.0")
         split("2.4.20")
+        split("2.5.20-dev-6363")
     }
 
     companionLibrary("$rootGroup:testBalloon-framework-shared:$version")

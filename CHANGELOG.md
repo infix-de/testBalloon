@@ -1,3 +1,17 @@
+## 1.2.2-Beta1 (December 25, 2026)
+
+_This is the first release using the new [Kotlin Compiler Plugin DevKit](https://github.com/Kotlin/compiler-plugin-dev-kit), which greatly simplifies the compiler plugin's multi-version Kotlin compatibility._
+
+### Compatibility
+
+* This release has been tested with Kotlin versions 2.2.21 … 2.5.20-Beta1. Its ABI is binary-compatible with TestBalloon 1.2.1.
+
+### Changes
+
+* The compiler plugin now supports Kotlin version 2.5.20-Beta1.
+* integration-robolectric: Now suppoerts Robolectric 4.19. (#109)
+* Test reports with Gradle versions >= 9.3.0 now display top-level suites with their package names.
+
 ## 1.2.1 (December 5, 2026)
 
 ### Compatibility

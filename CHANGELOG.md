@@ -9,7 +9,7 @@ _This is the first release using the new [Kotlin Compiler Plugin DevKit](https:/
 ### Changes
 
 * The compiler plugin now supports Kotlin version 2.5.20-Beta1.
-* integration-robolectric: Now suppoerts Robolectric 4.19. (#109)
+* integration-robolectric: Now supports Robolectric 4.19. (#109)
 * Test reports with Gradle versions >= 9.3.0 now display top-level suites with their package names.
 
 ## 1.2.1 (December 5, 2026)

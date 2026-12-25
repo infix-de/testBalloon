@@ -18,17 +18,15 @@ import local.org.robolectric.runner.common.RobolectricDependencies
 import local.org.robolectric.runner.common.SandboxConfigurator
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
-import org.robolectric.annotation.GraphicsMode
-import org.robolectric.annotation.LooperMode
-import org.robolectric.annotation.ResourcesMode
-import org.robolectric.annotation.SQLiteMode
 import org.robolectric.interceptors.AndroidInterceptors
 import org.robolectric.internal.AndroidSandbox
+import org.robolectric.internal.SandboxManager
 import org.robolectric.internal.bytecode.InstrumentationConfiguration
 import org.robolectric.internal.bytecode.Interceptors
 import org.robolectric.pluginapi.Sdk
 import org.robolectric.pluginapi.config.ConfigurationStrategy
 import org.robolectric.plugins.SdkCollection
+import java.lang.reflect.InvocationTargetException
 import kotlin.coroutines.CoroutineContext
 import kotlin.reflect.KClass
 import kotlin.reflect.jvm.javaMethod
@@ -107,14 +105,7 @@ internal class RobolectricContext(
                 .build()
         }
 
-        dependencies.sandboxManager.getAndroidSandbox(
-            instrumentationConfiguration,
-            sdk,
-            configuration.get(ResourcesMode.Mode::class.java),
-            configuration.get(LooperMode.Mode::class.java),
-            configuration.get(SQLiteMode.Mode::class.java),
-            configuration.get(GraphicsMode.Mode::class.java)
-        ).also {
+        dependencies.sandboxManager.androidSandbox(instrumentationConfiguration, sdk, configuration).also {
             configurator.configureSandbox(it, config, sdk) // uses: config.shadows
         }
     }
@@ -192,5 +183,31 @@ internal class RobolectricContext(
         } finally {
             Thread.currentThread().contextClassLoader = originalContextClassLoader
         }
+    }
+}
+
+/**
+ * Returns the sandbox for [instrumentationConfiguration], [sdk], and the modes set in [configuration].
+ *
+ * `SandboxManager.getAndroidSandbox` is internal to Robolectric, and its parameters differ between versions:
+ * Robolectric 4.19 dropped `SQLiteMode.Mode`. Looking up each argument by its parameter type supports both variants.
+ */
+private fun SandboxManager.androidSandbox(
+    instrumentationConfiguration: InstrumentationConfiguration,
+    sdk: Sdk,
+    configuration: ConfigurationStrategy.Configuration
+): AndroidSandbox {
+    val method = SandboxManager::class.java.methods.single { it.name == "getAndroidSandbox" }
+    val arguments = method.parameterTypes.map { type ->
+        when (type) {
+            InstrumentationConfiguration::class.java -> instrumentationConfiguration
+            Sdk::class.java -> sdk
+            else -> configuration.get(type)
+        }
+    }
+    return try {
+        method.invoke(this, *arguments.toTypedArray()) as AndroidSandbox
+    } catch (exception: InvocationTargetException) {
+        throw exception.targetException
     }
 }

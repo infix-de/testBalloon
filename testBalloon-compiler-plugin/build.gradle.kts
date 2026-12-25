@@ -28,6 +28,7 @@ pluginDevKit {
 
     cliVersions(min = kotlinCompilerPluginMinimumVersion(), betaAndRc = BetaAndRc.LATEST)
     useLatestBootstrap()
+    testAgainst("2.5.20-Beta1") // Really means "include this version"
 
     versionHierarchy {
         split("2.3.0")

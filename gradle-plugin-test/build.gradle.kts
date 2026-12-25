@@ -26,6 +26,7 @@ pluginDevKit {
 
     cliVersions(min = kotlinBaseVersion(), betaAndRc = BetaAndRc.LATEST)
     useLatestBootstrap()
+    testAgainst("2.5.20-Beta1") // Really means "add a target for this version"
 }
 
 buildConfig {

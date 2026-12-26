@@ -92,6 +92,7 @@ internal class RobolectricContext(
             val interceptors = Interceptors(AndroidInterceptors.all())
             dependencies.androidConfigurer.configure(builder, interceptors)
             dependencies.androidConfigurer.withConfig(builder, config) // uses: config.{shadows,instrumentedPackages}
+            builder.doNotAcquireCoroutines()
             settings?.portableClasses?.forEach {
                 builder.doNotAcquireClass(it.java)
             }
@@ -142,8 +143,10 @@ internal class RobolectricContext(
                     // Ui tests using Compose test rules must run on the Robolectric sandbox main thread. Otherwise,
                     // the following exception will be thrown (see issue #82):
                     //     "UnsupportedOperationException: main looper can only be controlled from main thread."
-                    runBlocking(inheritableContext) {
-                        action()
+                    withSandboxMainDispatcher(sandbox.robolectricClassLoader) {
+                        runBlocking(inheritableContext) {
+                            action()
+                        }
                     }
                 } finally {
                     testEnvironment.tearDownApplication()
@@ -153,6 +156,13 @@ internal class RobolectricContext(
         } finally {
             applicationLifecycleTestElement = null
         }
+    }
+
+    /**
+     * Executes [action] with the sandbox's main dispatcher, even if a previous test has reset `Dispatchers.Main`.
+     */
+    suspend fun withMainDispatcher(action: suspend () -> Unit) {
+        withSandboxMainDispatcher(sandbox.robolectricClassLoader) { action() }
     }
 
     private suspend fun inheritableContext(): CoroutineContext = currentCoroutineContext().minusKey(Job).let {

@@ -70,7 +70,7 @@ internal class RobolectricContext(
             RobolectricTestSuiteContent::register.javaMethod
         ).apply {
             map()[Config::class.java] = config
-            settings?.conscryptMode?.let { map()[ConscryptMode::class.java] = it }
+            settings?.conscryptMode?.let { map()[ConscryptMode.Mode::class.java] = it }
             settings?.graphicsMode?.let { map()[GraphicsMode.Mode::class.java] = it }
         }
 
@@ -81,13 +81,6 @@ internal class RobolectricContext(
             @OptIn(TestBalloonInternalApi::class)
             logDebug { "${testPlatform.displayName}: Using Robolectric configured for $it" }
         }
-
-        val configurator =
-            SandboxConfigurator(
-                dependencies.androidConfigurer,
-                dependencies.shadowProviders,
-                dependencies.classHandlerBuilder
-            )
 
         val instrumentationConfiguration = run {
             val builder = InstrumentationConfiguration.newBuilder()
@@ -108,8 +101,16 @@ internal class RobolectricContext(
         }
 
         dependencies.sandboxManager.androidSandbox(instrumentationConfiguration, sdk, configuration).also {
-            configurator.configureSandbox(it, config, sdk) // uses: config.shadows
+            configureSandbox(it)
         }
+    }
+
+    private fun configureSandbox(sandbox: AndroidSandbox) {
+        SandboxConfigurator(
+            dependencies.androidConfigurer,
+            dependencies.shadowProviders,
+            dependencies.classHandlerBuilder
+        ).configureSandbox(sandbox, config, sandbox.sdk) // uses: config.shadows
     }
 
     /**
@@ -136,6 +137,9 @@ internal class RobolectricContext(
             val testEnvironment = sandbox.testEnvironment
 
             val inheritableContext = inheritableContext()
+
+            // Robolectric reuses a sandbox across suites whose configurations differ in shadows only.
+            configureSandbox(sandbox)
 
             onSandboxMainThread {
                 testEnvironment.setUpApplicationState("${testElement.testElementPath}", configuration, manifest)

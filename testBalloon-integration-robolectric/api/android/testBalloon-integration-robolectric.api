@@ -11,6 +11,7 @@ public final class de/infix/testBalloon/integration/robolectric/RobolectricSetti
 	public final fun getApplicationLifetime ()Lde/infix/testBalloon/integration/robolectric/ApplicationLifetime;
 	public final fun getConscryptMode ()Lorg/robolectric/annotation/ConscryptMode$Mode;
 	public final fun getFontScale ()Ljava/lang/Float;
+	public final fun getGraphicsMode ()Lorg/robolectric/annotation/GraphicsMode$Mode;
 	public final fun getInstrumentedPackages ()Ljava/util/Set;
 	public final fun getPortableClasses ()Ljava/util/Set;
 	public final fun getPortablePackages ()Ljava/util/Set;
@@ -21,6 +22,7 @@ public final class de/infix/testBalloon/integration/robolectric/RobolectricSetti
 	public final fun setApplicationLifetime (Lde/infix/testBalloon/integration/robolectric/ApplicationLifetime;)V
 	public final fun setConscryptMode (Lorg/robolectric/annotation/ConscryptMode$Mode;)V
 	public final fun setFontScale (Ljava/lang/Float;)V
+	public final fun setGraphicsMode (Lorg/robolectric/annotation/GraphicsMode$Mode;)V
 	public final fun setQualifiers (Ljava/lang/String;)V
 	public final fun setSdk (Ljava/lang/Integer;)V
 }

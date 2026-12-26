@@ -18,6 +18,7 @@ import local.org.robolectric.runner.common.RobolectricDependencies
 import local.org.robolectric.runner.common.SandboxConfigurator
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import org.robolectric.annotation.GraphicsMode
 import org.robolectric.interceptors.AndroidInterceptors
 import org.robolectric.internal.AndroidSandbox
 import org.robolectric.internal.SandboxManager
@@ -27,6 +28,7 @@ import org.robolectric.pluginapi.Sdk
 import org.robolectric.pluginapi.config.ConfigurationStrategy
 import org.robolectric.plugins.SdkCollection
 import java.lang.reflect.InvocationTargetException
+import kotlin.collections.set
 import kotlin.coroutines.CoroutineContext
 import kotlin.reflect.KClass
 import kotlin.reflect.jvm.javaMethod
@@ -70,6 +72,7 @@ internal class RobolectricContext(
         ).apply {
             map()[Config::class.java] = config
             settings?.conscryptMode?.let { map()[ConscryptMode.Mode::class.java] = it }
+            settings?.graphicsMode?.let { map()[GraphicsMode.Mode::class.java] = it }
         }
 
     private val sandbox: AndroidSandbox by lazy {

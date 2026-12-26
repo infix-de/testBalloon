@@ -29,6 +29,9 @@ class JUnit4AssumptionTests {
             }
 
             listOf(suite) // Make the suite register with the TestSession.
+
+            // The runner sets up the TestSession only when asked for its description, and then relies on the
+            // compiler plugin's generated entry point, which is not available here.
             TestSession.global.setUp(TestElement.AllInSelection, ThrowingTestSetupReport())
             TestSession.global.newPlatformDescription()
 
@@ -51,7 +54,7 @@ class JUnit4AssumptionTests {
                 )
             }
 
-            TestBalloonJUnit4Runner(JUnit4AssumptionTests::class.java).run(notifier)
+            TestBalloonJUnit4Runner(Nothing::class.java).run(notifier)
 
             assertEquals(
                 listOf(

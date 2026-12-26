@@ -68,6 +68,54 @@ val AndroidTests by testSuite(
             }
         }
     }
+
+    testSuite("Host-side suites not run") {
+        val project = TestProject(
+            projectTestSuite = this,
+            projectBaseName = "android-app-suites-not-run",
+            baseTemplates = listOf("base-google", "android-app"),
+            versions = mapOf(
+                "org.jetbrains.kotlin" to latestAgpKotlinVersion,
+                "android.gradle.plugin" to latestAgpVersion
+            )
+        )
+        val taskPath = ":testDebugUnitTest"
+        val failureMessage = "$taskPath did not run this module's TestBalloon test suites."
+
+        fun TestProject.Execution.check(expectSuccess: Boolean, expectedResults: Set<String>) {
+            // The tests report before the task fails, so results are present in either case.
+            val actualResults = Regex("""##LOG\((\w+) – """).findAll(stdout).map { it.groupValues[1] }.toSet()
+
+            check((exitCode == 0) == expectSuccess) { "Unexpected exit code $exitCode\n" + stdoutStderr() }
+            check(failureMessage in stderr != expectSuccess) { "Unexpected failure message state\n" + stdoutStderr() }
+            check(actualResults == expectedResults) {
+                "Expected results $expectedResults, actual results $actualResults\n" + stdoutStderr()
+            }
+        }
+
+        val jupiterResult = "Jupiter"
+        val testBalloonResult = "Android" // the platform name reported by 'SimpleSuite'
+
+        test("fails without the vintage engine") {
+            project.gradleExecution(taskPath)
+                .check(expectSuccess = false, expectedResults = setOf(jupiterResult))
+        }
+
+        test("succeeds with the vintage engine") {
+            project.gradleExecution(taskPath, "-PvintageEngine=true")
+                .check(expectSuccess = true, expectedResults = setOf(jupiterResult, testBalloonResult))
+        }
+
+        test("succeeds if a filter is present") {
+            project.gradleExecution(taskPath, "--tests", "com.example.JupiterTests")
+                .check(expectSuccess = true, expectedResults = setOf(jupiterResult))
+        }
+
+        test("succeeds if the check is disabled") {
+            project.gradleExecution(taskPath, "-PtestBalloon.failOnSuitesNotRun=false")
+                .check(expectSuccess = true, expectedResults = setOf(jupiterResult))
+        }
+    }
 }
 
 private fun TestSuite.test(

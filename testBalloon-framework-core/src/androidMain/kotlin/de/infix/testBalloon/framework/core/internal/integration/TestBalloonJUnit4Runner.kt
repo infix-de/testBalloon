@@ -19,6 +19,7 @@ import de.infix.testBalloon.framework.shared.internal.TestFrameworkDiscoveryResu
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
 import org.junit.experimental.categories.Category
+import org.junit.internal.AssumptionViolatedException
 import org.junit.runner.Description
 import org.junit.runner.Runner
 import org.junit.runner.notification.Failure
@@ -114,8 +115,14 @@ public class TestBalloonJUnit4Runner(@Suppress("unused") testClass: Class<*>) : 
                                 if (element.testElementIsEnabled) {
                                     val throwable = event.throwable
                                     log { "$description: $element finished, result=$throwable)" }
-                                    if (throwable != null) {
-                                        notifier.fireTestFailure(Failure(description, throwable))
+                                    when (throwable) {
+                                        null -> {}
+
+                                        // JUnit 4's own `ParentRunner` checks for this superclass, too.
+                                        is AssumptionViolatedException ->
+                                            notifier.fireTestAssumptionFailed(Failure(description, throwable))
+
+                                        else -> notifier.fireTestFailure(Failure(description, throwable))
                                     }
                                     when (element) {
                                         is TestSuite -> notifier.fireTestSuiteFinished(description)

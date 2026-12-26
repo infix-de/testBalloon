@@ -105,7 +105,7 @@ public class RobolectricSettings internal constructor(
     /**
      * The mode of rendering graphics (can be used to draw real pixels via Robolectric's native graphics).
      *
-     * @see <a href="https://robolectric.org/configuring/#graphicsmode">GraphicsMode</a> for details.
+     * @see <a href="https://robolectric.org/javadoc/latest/org/robolectric/annotation/GraphicsMode.html">GraphicsMode</a> for details.
      */
     public var graphicsMode: GraphicsMode.Mode?,
 

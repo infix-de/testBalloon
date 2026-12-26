@@ -294,6 +294,14 @@ abstract class TestBalloonGradlePluginBase : KotlinCompilerPluginSupportPlugin {
                             environment(name, value)
                         }
 
+                        if (testBalloonProperties.failOnSuitesNotRun == true &&
+                            androidHostSideTestClassRegex.containsMatchIn(
+                                this::class.qualifiedName?.removeSuffix("_Decorated") ?: ""
+                            )
+                        ) {
+                            failOnSuitesNotRun()
+                        }
+
                         if (testBalloonProperties.jvmTestFilteringPatchEnabled == true) {
                             with(filter as DefaultTestFilter) {
                                 for (patternSet in listOf(commandLineIncludePatterns, includePatterns)) {

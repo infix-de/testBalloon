@@ -133,6 +133,13 @@ class TestBalloonGradleProperties(private val project: Project) {
     val junit4GradleAutoConfigurationEnabled by booleanProperty("true")
 
     /**
+     * Setting to fail an Android host-side test task which did not run the module's suites. `true` (default) or `false`.
+     *
+     * Gradle considers a test task successful if it runs any test, even if TestBalloon was never invoked.
+     */
+    val failOnSuitesNotRun by booleanProperty("true")
+
+    /**
      * Setting to enable or disable JUnit 4 auto-integration for test modules. `true` (default) or `false`.
      *
      * This property controls whether TestBalloon creates a JUnit 4 runner if JUnit 4 is on the classpath.

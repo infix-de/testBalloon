@@ -80,13 +80,6 @@ internal class RobolectricContext(
             logDebug { "${testPlatform.displayName}: Using Robolectric configured for $it" }
         }
 
-        val configurator =
-            SandboxConfigurator(
-                dependencies.androidConfigurer,
-                dependencies.shadowProviders,
-                dependencies.classHandlerBuilder
-            )
-
         val instrumentationConfiguration = run {
             val builder = InstrumentationConfiguration.newBuilder()
             val interceptors = Interceptors(AndroidInterceptors.all())
@@ -106,8 +99,16 @@ internal class RobolectricContext(
         }
 
         dependencies.sandboxManager.androidSandbox(instrumentationConfiguration, sdk, configuration).also {
-            configurator.configureSandbox(it, config, sdk) // uses: config.shadows
+            configureSandbox(it)
         }
+    }
+
+    private fun configureSandbox(sandbox: AndroidSandbox) {
+        SandboxConfigurator(
+            dependencies.androidConfigurer,
+            dependencies.shadowProviders,
+            dependencies.classHandlerBuilder
+        ).configureSandbox(sandbox, config, sandbox.sdk) // uses: config.shadows
     }
 
     /**
@@ -134,6 +135,9 @@ internal class RobolectricContext(
             val testEnvironment = sandbox.testEnvironment
 
             val inheritableContext = inheritableContext()
+
+            // Robolectric reuses a sandbox across suites whose configurations differ in shadows only.
+            configureSandbox(sandbox)
 
             onSandboxMainThread {
                 testEnvironment.setUpApplicationState("${testElement.testElementPath}", configuration, manifest)

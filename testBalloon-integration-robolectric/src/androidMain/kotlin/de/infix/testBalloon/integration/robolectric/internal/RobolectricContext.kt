@@ -69,7 +69,7 @@ internal class RobolectricContext(
             RobolectricTestSuiteContent::register.javaMethod
         ).apply {
             map()[Config::class.java] = config
-            settings?.conscryptMode?.let { map()[ConscryptMode::class.java] = it }
+            settings?.conscryptMode?.let { map()[ConscryptMode.Mode::class.java] = it }
         }
 
     private val sandbox: AndroidSandbox by lazy {

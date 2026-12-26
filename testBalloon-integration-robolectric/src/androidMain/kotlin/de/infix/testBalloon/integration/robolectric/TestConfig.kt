@@ -7,6 +7,7 @@ import de.infix.testBalloon.framework.core.parameter
 import de.infix.testBalloon.integration.robolectric.internal.RobolectricContext
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import org.robolectric.annotation.GraphicsMode
 import kotlin.reflect.KClass
 
 /**
@@ -22,6 +23,7 @@ public fun TestConfig.robolectric(settings: RobolectricSettings.() -> Unit): Tes
             portableClasses = inheritedSettings?.portableClasses?.toMutableSet() ?: mutableSetOf(),
             portablePackages = inheritedSettings?.portablePackages?.toMutableSet() ?: mutableSetOf(),
             conscryptMode = inheritedSettings?.conscryptMode,
+            graphicsMode = inheritedSettings?.graphicsMode,
             applicationLifetime = inheritedSettings?.applicationLifetime
         ).apply { settings() }
 
@@ -99,6 +101,13 @@ public class RobolectricSettings internal constructor(
      * @see <a href="https://robolectric.org/configuring/#conscryptmode">ConscryptMode</a> for details.
      */
     public var conscryptMode: ConscryptMode.Mode?,
+
+    /**
+     * The mode of rendering graphics (can be used to draw real pixels via Robolectric's native graphics).
+     *
+     * @see <a href="https://robolectric.org/configuring/#graphicsmode">GraphicsMode</a> for details.
+     */
+    public var graphicsMode: GraphicsMode.Mode?,
 
     /**
      * The lifetime of an application (the default is per test).
